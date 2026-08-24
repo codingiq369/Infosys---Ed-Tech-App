@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Infosys Ed-Tech",
+    "slug": "infosys-edtech-learner",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.infosys.edtech.learner"
+    },
+    "android": {
+      "package": "com.infosys.edtech.learner"
+    }
+  }
+}

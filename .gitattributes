@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.mp4 binary
+*.mov binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+
+# Treat generated/vendored files as generated for review tooling
+**/dist/** linguist-generated=true
+**/*.min.js linguist-generated=true

@@ -1,0 +1,51 @@
+version: '3'
+
+vars:
+  COMPOSE_FILE: environments/local/docker-compose.yml
+
+tasks:
+  bootstrap:
+    desc: First-time setup: install deps, copy env, prepare local infra
+    cmds:
+      - bash scripts/bootstrap/setup-local.sh
+
+  up:
+    desc: Start local infrastructure
+    cmds:
+      - docker compose -f {{.COMPOSE_FILE}} up -d
+
+  down:
+    desc: Stop local infrastructure
+    cmds:
+      - docker compose -f {{.COMPOSE_FILE}} down
+
+  restart:
+    desc: Restart local infrastructure
+    cmds:
+      - task: down
+      - task: up
+
+  logs:
+    desc: Tail local infrastructure logs
+    cmds:
+      - docker compose -f {{.COMPOSE_FILE}} logs -f
+
+  migrate:
+    desc: Run database migrations
+    cmds:
+      - bash scripts/database/migrate.sh
+
+  seed:
+    desc: Seed local databases with test data
+    cmds:
+      - bash scripts/database/seed.sh
+
+  test:
+    desc: Run unit tests across the workspace
+    cmds:
+      - bash scripts/testing/run-unit-tests.sh
+
+  lint:
+    desc: Run lint across the workspace
+    cmds:
+      - echo "TODO: wire up workspace-wide lint (see apps/*/package.json)"
